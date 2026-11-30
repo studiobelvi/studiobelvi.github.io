@@ -3,7 +3,6 @@ import { md, plain } from '../lib/text';
 import '../styles/global.css';
 import { LANGS, DEFAULT_LANG, asset, pageUrl, isIndexable, type Lang } from '../lib/i18n';
 import { ui as uiText } from '../lib/content';
-import { isPublished } from '../lib/routes';
 
 interface Props { lang: Lang; route: string; title?: string; description?: string; image?: string }
 const { lang, route, title, description, image } = Astro.props;
@@ -22,7 +21,6 @@ const links = [
   { href: pageUrl('packs', lang), label: t.nav_packs },
   { href: home('process'), label: t.nav04 },
   { href: home('contact'), label: t.nav05 },
-  ...(isPublished('faq') ? [{ href: pageUrl('faq', lang), label: t.nav06 }] : []),
 ];
 ---
 <!doctype html>

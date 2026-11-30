@@ -1,17 +1,19 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
-import fs from 'node:fs';
-import YAML from 'yaml';
-
-// Pages left out of the sitemap: the back office and unpublished (draft) pages.
-const faqPublished = YAML.parse(fs.readFileSync('src/content/faq.yaml', 'utf8')).es.published !== false;
 
 // Account-independent: the site URL and base path come from the environment.
 // Production (studiobelvi.com): SITE_URL=https://studiobelvi.com, BASE_PATH unset.
 // Prototype on a project page: SITE_URL=https://<user>.github.io, BASE_PATH=/<repo>.
 const site = process.env.SITE_URL || 'https://studiobelvi.com';
 const base = process.env.BASE_PATH || '/';
+
+const pageHref = (/** @type {string} */ u) => {
+  const url = new URL(u);
+  if (/^\/(es|ca)$/.test(url.pathname.replace(base.replace(/\/$/, ''), ''))) url.pathname += '/';
+  else if (!url.pathname.endsWith('/') && !url.pathname.endsWith('.html')) url.pathname += '.html';
+  return url.href;
+};
 
 export default defineConfig({
   site,
@@ -22,7 +24,10 @@ export default defineConfig({
   integrations: [
     sitemap({
       i18n: { defaultLocale: 'en', locales: { en: 'en', es: 'es', ca: 'ca' } },
-      filter: (page) => !page.includes('/admin/') && (faqPublished || !/\/faq\.html$/.test(page)),
+      // Left out: the back office and the FAQ (removed; the old faq.html only redirects home).
+      filter: (page) => !page.includes('/admin/') && !/\/faq(\.html)?\/?$/.test(page),
+      // Same URLs as each page's canonical link: sparks.html, es/packs.html, es/ (the integration drops ".html").
+      serialize: (item) => ({ ...item, url: pageHref(item.url), links: item.links?.map((l) => ({ ...l, url: pageHref(l.url) })) }),
     }),
   ],
 });

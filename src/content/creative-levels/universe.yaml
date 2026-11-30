@@ -6,7 +6,7 @@ es:
   motto: A world of your own.
   description: La creación de un universo narrativo y sensorial que convierte la boda en una experiencia diseñada de principio a fin.
   ideal_for: Parejas que quieren que su boda tenga una narrativa propia y se viva como un universo en el que los invitados participan.
-  price_label: Inversión inicial
+  price_label: Inversión
   price: { kind: fixed, amount: 1850, vat_mode: included }
   includes:
     - Reunión inicial de hasta 90 min.
@@ -27,7 +27,7 @@ en:
   motto: A world of your own.
   description: The creation of a narrative and sensory universe that turns the wedding into an experience designed from start to finish.
   ideal_for: Couples who want their wedding to have its own story and to be lived as a universe in which the guests take part.
-  price_label: Starting investment
+  price_label: Investment
   includes:
     - Initial meeting of up to 90 min.
     - Discovery questionnaire.
@@ -47,7 +47,7 @@ ca:
   motto: A world of your own.
   description: La creació d'un univers narratiu i sensorial que converteix el casament en una experiència dissenyada de principi a fi.
   ideal_for: Parelles que volen que el seu casament tingui una narrativa pròpia i es visqui com un univers en què els convidats participen.
-  price_label: Inversió inicial
+  price_label: Inversió
   includes:
     - Reunió inicial de fins a 90 min.
     - Qüestionari de descobriment.

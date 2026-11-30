@@ -27,7 +27,7 @@ es:
         - title: Personalización de la colección
           description: "Las proposal boxes pueden desarrollarse en dos formatos:"
           items:
-            - "The Essentials Box: una selección cuidada de detalles con presentación personalizada."
+            - "The Foundations Box: una selección cuidada de detalles con presentación personalizada."
             - "The Signature Box: una selección más elaborada, con packaging especial y piezas exclusivas diseñadas para la ocasión."
   extras:
     - { kind: addon, label: Proposal boxes adicionales }
@@ -50,7 +50,7 @@ en:
         - title: Personalising the collection
           description: "The proposal boxes can be developed in two formats:"
           items:
-            - "The Essentials Box: a careful selection of details with personalised presentation."
+            - "The Foundations Box: a careful selection of details with personalised presentation."
             - "The Signature Box: a more elaborate selection, with special packaging and exclusive pieces designed for the occasion."
   extras:
     - { label: Additional proposal boxes }
@@ -73,7 +73,7 @@ ca:
         - title: Personalització de la col·lecció
           description: "Les proposal boxes es poden desenvolupar en dos formats:"
           items:
-            - "The Essentials Box: una selecció acurada de detalls amb presentació personalitzada."
+            - "The Foundations Box: una selecció acurada de detalls amb presentació personalitzada."
             - "The Signature Box: una selecció més elaborada, amb packaging especial i peces exclusives dissenyades per a l'ocasió."
   extras:
     - { label: Proposal boxes addicionals }

@@ -6,7 +6,7 @@ es:
   motto: Every detail tells part of the story.
   description: Una dirección creativa integral que conecta todos los capítulos de la celebración.
   ideal_for: Parejas que quieren que todos los elementos de su boda tengan una identidad común, aunque trabajen con diferentes proveedores.
-  price_label: Inversión inicial
+  price_label: Inversión
   price: { kind: fixed, amount: 950, vat_mode: included }
   includes:
     - Reunión inicial de hasta 60 minutos.
@@ -25,7 +25,7 @@ en:
   motto: Every detail tells part of the story.
   description: A comprehensive creative direction that connects every chapter of the celebration.
   ideal_for: Couples who want every element of their wedding to share one identity, even when working with different suppliers.
-  price_label: Starting investment
+  price_label: Investment
   includes:
     - Initial meeting of up to 60 minutes.
     - Discovery questionnaire.
@@ -43,7 +43,7 @@ ca:
   motto: Every detail tells part of the story.
   description: Una direcció creativa integral que connecta tots els capítols de la celebració.
   ideal_for: Parelles que volen que tots els elements del seu casament tinguin una identitat comuna, encara que treballin amb diferents proveïdors.
-  price_label: Inversió inicial
+  price_label: Inversió
   includes:
     - Reunió inicial de fins a 60 minuts.
     - Qüestionari de descobriment.

@@ -101,7 +101,6 @@ const packsGeneralSchema = z.object({
 
 const comparisonSchema = z.object({ rows: z.array(z.object({ label: z.string(), sparks: z.string(), chapters: z.string(), universe: z.string() })) });
 const gallerySchema = z.object({ title: z.string(), text: text, cards: z.array(z.object({ image: z.string(), position: z.string().nullish(), caption: text })) });
-const faqSchema = z.object({ published: z.boolean().default(true), title: z.string(), intro: text, items: z.array(z.object({ question: z.string(), answer: z.string() })) });
 const privacySchema = z.object({ title: z.string(), draft_notice: text, sections: z.array(z.object({ heading: z.string(), body: z.string() })) });
 const dictSchema = z.record(z.string(), z.string());
 
@@ -142,7 +141,6 @@ export const catalog = (lang: Lang): Catalog => ({
 });
 export const comparison = (lang: Lang) => localize<z.infer<typeof comparisonSchema>>(load('/src/content/comparison.yaml', comparisonSchema), lang);
 export const gallery = (name: string, lang: Lang) => localize<Gallery>(load(`/src/content/galleries/${name}.yaml`, gallerySchema), lang);
-export const faq = (lang: Lang) => localize<z.infer<typeof faqSchema>>(load('/src/content/faq.yaml', faqSchema), lang);
 export const privacy = (lang: Lang) => localize<z.infer<typeof privacySchema>>(load('/src/content/privacy.yaml', privacySchema), lang);
 export const ui = (lang: Lang) => localize<Record<string, string>>(load('/src/content/ui.yaml', dictSchema), lang);
 export const pageText = (name: string, lang: Lang) => localize<Record<string, string>>(load(`/src/content/pages/${name}.yaml`, dictSchema), lang);

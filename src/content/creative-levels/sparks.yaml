@@ -6,7 +6,7 @@ es:
   motto: A spark that sets the story in motion.
   description: Una dirección creativa inicial para parejas que tienen una idea de lo que quieren, pero necesitan darle forma, coherencia y personalidad.
   ideal_for: Parejas que tienen wedding planner o proveedores propios y quieren una dirección estética que les sirva como punto de partida.
-  price_label: Inversión inicial
+  price_label: Inversión
   price: { kind: fixed, amount: 490, vat_mode: included }
   includes:
     - Una reunión inicial de hasta 45 minutos.
@@ -22,7 +22,7 @@ en:
   motto: A spark that sets the story in motion.
   description: An initial creative direction for couples who have an idea of what they want but need to give it shape, coherence and personality.
   ideal_for: Couples who have a wedding planner or their own suppliers and want an aesthetic direction to use as a starting point.
-  price_label: Starting investment
+  price_label: Investment
   includes:
     - An initial meeting of up to 45 minutes.
     - Discovery questionnaire.
@@ -37,7 +37,7 @@ ca:
   motto: A spark that sets the story in motion.
   description: Una direcció creativa inicial per a parelles que tenen una idea del que volen, però necessiten donar-li forma, coherència i personalitat.
   ideal_for: Parelles que tenen wedding planner o proveïdors propis i volen una direcció estètica que els serveixi de punt de partida.
-  price_label: Inversió inicial
+  price_label: Inversió
   includes:
     - Una reunió inicial de fins a 45 minuts.
     - Qüestionari de descobriment.

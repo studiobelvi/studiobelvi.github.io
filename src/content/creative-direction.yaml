@@ -11,22 +11,22 @@ es:
       price:
         kind: fixed
         amount: 90
-        vat_mode: unspecified
+        vat_mode: excluded
     - label: Revisión de propuestas de proveedores
       price:
         kind: from
         amount: 150
-        vat_mode: unspecified
+        vat_mode: excluded
     - label: Acompañamiento creativo mensual
       price:
         kind: from
         amount: 250
-        vat_mode: unspecified
+        vat_mode: excluded
         unit: month
     - label: Supervisión creativa presencial
       price:
         kind: quote
-        vat_mode: unspecified
+        vat_mode: excluded
 en:
   cd_title: Creative direction
   cd_intro: We develop the creative universe of your wedding. We conceive, design and create a guide you can use with all your suppliers.
