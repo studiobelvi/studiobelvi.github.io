@@ -1,9 +1,9 @@
-# Pendiente: añadir nombre, NIF y dirección de quien factura (aviso legal, LSSI art. 10) cuando Studio Belvi los pase.
+# Responsable y titular de la web (LSSI art. 10 y RGPD): quien factura, Javier Peláez Rasa como autónomo. Datos confirmados por Studio Belvi el 30-11-2026.
 es:
   title: Privacidad y aviso legal
   sections:
     - heading: Responsable
-      body: "Studio Belvi. Contacto: hello@studiobelvi.com."
+      body: "Javier Peláez Rasa (Studio Belvi), NIF 46988274X. C/ Sicília, 182, 5.º 3.ª, 08013 Barcelona. Contacto: hello@studiobelvi.com."
     - heading: Qué datos recogemos y para qué
       body: Los datos que envías con el formulario de contacto (nombre, email, fecha aproximada, número de invitados, intereses y mensaje) se usan solo para responder a tu solicitud y preparar una propuesta.
     - heading: Base legal
@@ -20,7 +20,7 @@ en:
   title: Privacy and legal notice
   sections:
     - heading: Data controller
-      body: "Studio Belvi. Contact: hello@studiobelvi.com."
+      body: "Javier Peláez Rasa (Studio Belvi), Spanish tax ID (NIF) 46988274X. C/ Sicília, 182, 5è 3a, 08013 Barcelona, Spain. Contact: hello@studiobelvi.com."
     - heading: What data we collect and why
       body: The data you send with the contact form (name, email, approximate date, number of guests, interests and message) is used only to answer your request and prepare a proposal.
     - heading: Legal basis
@@ -37,7 +37,7 @@ ca:
   title: Privacitat i avís legal
   sections:
     - heading: Responsable
-      body: "Studio Belvi. Contacte: hello@studiobelvi.com."
+      body: "Javier Peláez Rasa (Studio Belvi), NIF 46988274X. C/ Sicília, 182, 5è 3a, 08013 Barcelona. Contacte: hello@studiobelvi.com."
     - heading: Quines dades recollim i per a què
       body: Les dades que envies amb el formulari de contacte (nom, correu electrònic, data aproximada, nombre de convidats, interessos i missatge) s'utilitzen només per respondre la teva sol·licitud i preparar una proposta.
     - heading: Base legal
