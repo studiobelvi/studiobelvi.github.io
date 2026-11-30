@@ -9,11 +9,10 @@ import Packs from '../views/Packs.astro';
 import Family from '../views/Family.astro';
 import Area from '../views/Area.astro';
 import Portfolio from '../views/Portfolio.astro';
-import Faq from '../views/Faq.astro';
 import Privacy from '../views/Privacy.astro';
 import type { Lang } from '../lib/i18n';
 import type { RouteDef } from '../lib/routes';
-import { ui, family, level, gallery, faq, catalog, privacy } from '../lib/content';
+import { ui, family, level, gallery, catalog, privacy } from '../lib/content';
 
 const { lang, def } = Astro.props as { lang: Lang; def: RouteDef };
 const t = ui(lang);
@@ -28,7 +27,6 @@ switch (def.view) {
   case 'family': { const f = family(def.key!, lang)!; title = f.name; description = plain(f.tagline); image = f.cover_image ?? undefined; break; }
   case 'area': title = plain(gallery(def.key!, lang).title); break;
   case 'portfolio': { const g = gallery('portfolio', lang); title = plain(g.title); description = plain(g.text); break; }
-  case 'faq': title = plain(faq(lang).title); break;
   case 'privacy': title = privacy(lang).title; break;
 }
 ---
@@ -41,7 +39,6 @@ switch (def.view) {
     {def.view === 'family' && <Family lang={lang} t={t} slug={def.key!} />}
     {def.view === 'area' && <Area lang={lang} t={t} area={def.key as 'memorabilia'} />}
     {def.view === 'portfolio' && <Portfolio lang={lang} />}
-    {def.view === 'faq' && <Faq lang={lang} />}
     {def.view === 'privacy' && <Privacy lang={lang} />}
   </main>
 </Base>

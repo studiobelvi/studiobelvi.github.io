@@ -8,8 +8,7 @@ import { md, plain } from '../src/lib/text';
 const LANGS = ['en', 'es', 'ca'] as const;
 const content = (rel: string) => YAML.parse(fs.readFileSync(path.join('src/content', rel), 'utf8'));
 const familySlugs = fs.readdirSync('src/content/families').map((f) => f.replace(/\.yaml$/, ''));
-const faqPublished = content('faq.yaml').es.published !== false;
-const routes = ['', 'creative-direction', 'sparks', 'chapters', 'universe', 'packs', ...familySlugs.map((s) => `packs/${s}`), 'memorabilia', 'scenography', 'immersion', 'portfolio', ...(faqPublished ? ['faq'] : []), 'privacy'];
+const routes = ['', 'creative-direction', 'sparks', 'chapters', 'universe', 'packs', ...familySlugs.map((s) => `packs/${s}`), 'memorabilia', 'scenography', 'immersion', 'portfolio', 'privacy'];
 const url = (route: string, lang: (typeof LANGS)[number]) => (lang === 'en' ? '' : `/${lang}`) + (route ? `/${route}.html` : '/');
 const isMobile = (name: string) => name === 'pixel' || name === 'iphone';
 
@@ -104,7 +103,7 @@ test.describe('layout', () => {
   test('desktop nav shows all links', async ({ page }, info) => {
     test.skip(isMobile(info.project.name), 'desktop only');
     await open(page, '/');
-    await expect(page.locator('.nav-links a')).toHaveCount(faqPublished ? 7 : 6);
+    await expect(page.locator('.nav-links a')).toHaveCount(6);
     await expect(page.locator('.menu-toggle')).toBeHidden();
   });
 });
@@ -146,8 +145,7 @@ test.describe('languages', () => {
     }
   });
 
-  test('draft FAQ is not published: no menu link, old URL redirects home', async ({ page }) => {
-    test.skip(faqPublished, 'FAQ is published');
+  test('FAQ removed: no menu link, old URL redirects home', async ({ page }) => {
     await open(page, '/');
     await expect(page.locator('.nav-links a[href$="faq.html"]')).toHaveCount(0);
     await page.goto('/faq.html');
@@ -157,6 +155,14 @@ test.describe('languages', () => {
 
 test.describe('catalogue', () => {
   test.beforeEach(({}, info) => test.skip(info.project.name !== 'desktop-chromium', 'data checks on one browser'));
+
+  test('sitemap lists the same URLs as the canonical links, without the FAQ', () => {
+    const xml = fs.readFileSync('dist/sitemap-0.xml', 'utf8');
+    const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+    expect(locs.length).toBe(routes.length * LANGS.length);
+    for (const loc of locs) expect(loc).toMatch(/(\.html|\/)$/);
+    expect(xml).not.toContain('faq');
+  });
 
   for (const slug of familySlugs) {
     test(`every price of ${slug} matches the data (ES and EN)`, async ({ page }) => {

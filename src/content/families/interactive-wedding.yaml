@@ -27,8 +27,8 @@ es:
             - Hasta 80 elementos de participación de formato estándar.
             - Instrucciones para los invitados.
             - Fabricación, preparación y embalaje.
-    - slug: the-game
-      name: The Game
+    - slug: the-play
+      name: The Play
       visible: true
       featured: true
       description: Un juego personalizado que convierte a los invitados en participantes activos. Las mesas se transforman en equipos que compiten, resuelven retos y comparten una experiencia durante el banquete.

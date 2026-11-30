@@ -77,7 +77,7 @@ const HOME = [
 ];
 const UI = [
   ['nav01', 'Menú · Portfolio'], ['nav02', 'Menú · Qué hacemos'], ['nav03', 'Menú · Qué necesitas (oferta)'], ['nav_packs', 'Menú · Packs'],
-  ['nav04', 'Menú · Proceso'], ['nav05', 'Menú · Contacto'], ['nav06', 'Menú · FAQ'], ['menu', 'Menú · botón "Menú" (móvil)'], ['close', 'Menú · botón "Cerrar" (móvil)'],
+  ['nav04', 'Menú · Proceso'], ['nav05', 'Menú · Contacto'], ['menu', 'Menú · botón "Menú" (móvil)'], ['close', 'Menú · botón "Cerrar" (móvil)'],
   ['see_level', 'Dirección creativa · enlace "Ver el nivel"'], ['compare_link', 'Dirección creativa · enlace a la comparativa (páginas de nivel)'], ['ideal_for', 'Dirección creativa · "Ideal para"'], ['compare_title', 'Dirección creativa · título de la comparativa'],
   ['featured_packs', 'Packs · etiqueta "Destacados"'], ['includes', 'Packs · "Incluye"'], ['common_inclusions', 'Packs · "Incluye en todos los niveles"'],
   ['possibilities', 'Packs · "Posibilidades"'], ['extras_addon', 'Packs · título "Ampliaciones"'], ['extras_additional_piece', 'Packs · título "Piezas adicionales"'],
@@ -196,11 +196,6 @@ const pages = {
   name: 'pages', label: 'Páginas', icon: 'description', i18n: true, ...media('pages'),
   files: [
     { name: 'home', label: 'Home', icon: 'home', file: 'src/content/pages/home.yaml', format: 'yaml', i18n: true, preview_path: '/es/', fields: pageFields('src/content/pages/home.yaml', HOME, 'text') },
-    { name: 'faq', label: 'FAQ', icon: 'help', file: 'src/content/faq.yaml', format: 'yaml', i18n: true, fields: [
-      bool('published', 'Publicada (si no, queda como borrador y no sale en la web)', true),
-      str('title', 'Título'), txt('intro', 'Introducción'),
-      { name: 'items', label: 'Preguntas', label_singular: 'Pregunta', widget: 'list', ...T, summary: '{{fields.question}}', fields: [str('question', 'Pregunta'), txt('answer', 'Respuesta')] },
-    ] },
     { name: 'privacy', label: 'Privacidad', icon: 'shield', file: 'src/content/privacy.yaml', format: 'yaml', i18n: true, preview_path: '/es/privacy.html', fields: [
       str('title', 'Título'), str('draft_notice', 'Aviso de borrador (vaciar al publicar)', { required: false }),
       { name: 'sections', label: 'Apartados', label_singular: 'Apartado', widget: 'list', ...T, summary: '{{fields.heading}}', fields: [str('heading', 'Título'), txt('body', 'Texto')] },

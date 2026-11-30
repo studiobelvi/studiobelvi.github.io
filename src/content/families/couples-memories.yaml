@@ -1,5 +1,5 @@
 # Fuente: Belvi Production Packs.pdf, p. 29-34
-# Incoherencia 3 de specs/02: la familia dice "desde 550 €" pero hay packs de 350 € y 250 €. Se mantiene el PDF.
+# Precio de la familia: "desde 250 €" (el pack más barato), confirmado por Studio Belvi el 30-11-2026; el PDF decía 550 €.
 es:
   order: 7
   visible: true
@@ -9,7 +9,7 @@ es:
   cover_image: /assets/images/memorabilia/obj11.webp
   tagline: Objetos que sobreviven al día de la boda y transforman vuestra historia en recuerdos para conservar, exponer y redescubrir.
   intro: Creamos piezas de memorabilia personalizadas a partir de los elementos, momentos y detalles que hicieron vuestra boda única.
-  price_from: { kind: from, amount: 550, vat_mode: excluded }
+  price_from: { kind: from, amount: 250, vat_mode: excluded }
   packs:
     - slug: the-wedding-shadowbox
       name: The Wedding Shadowbox
