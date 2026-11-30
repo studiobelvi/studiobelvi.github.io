@@ -1,0 +1,134 @@
+---
+import { pageUrl, type Lang } from '../lib/i18n';
+import type { Family, Level } from '../lib/content';
+interface Props { lang: Lang; t: Record<string, string>; h: Record<string, string>; levels: Level[]; families: Family[] }
+const { lang, t, h, levels, families } = Astro.props;
+// Web3Forms access key: public by design, set per environment (no account tied to the code).
+const key = import.meta.env.PUBLIC_WEB3FORMS_KEY || '';
+
+// Wedding date: this month and the next 35, named in the page language ("junio de 2027", "June 2027", "juny de 2027").
+// Rendered at build time as a fallback; the script below rebuilds it in the visitor's browser so it is never stale.
+const MONTHS_AHEAD = 36;
+const locale = { en: 'en-GB', es: 'es-ES', ca: 'ca-ES' }[lang];
+const fmt = new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric' });
+const now = new Date();
+const months = Array.from({ length: MONTHS_AHEAD }, (_, i) => {
+  const d = new Date(now.getFullYear(), now.getMonth() + i, 1);
+  const label = fmt.format(d);
+  return { value: `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`, label: label.charAt(0).toUpperCase() + label.slice(1) };
+});
+// Guest ranges: catalogue prices are based on weddings of up to 80 guests.
+const guestRanges = ['≤ 50', '50–80', '80–120', '120–200', '+200'];
+---
+<form class="contact-form" id="contact-form" action="https://api.web3forms.com/submit" method="POST" data-key={key} data-sent={t.form_sent} data-error={t.form_error}>
+  <input type="hidden" name="access_key" value={key} />
+  <input type="hidden" name="subject" value="Studio Belvi · nueva consulta desde la web" />
+  <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+  <label class="field">
+    <span class="field-label">{t.form_name}</span>
+    <input name="name" required autocomplete="name" />
+  </label>
+  <label class="field">
+    <span class="field-label">{t.form_email}</span>
+    <input name="email" type="email" required autocomplete="email" inputmode="email" />
+  </label>
+
+  <label class="field">
+    <span class="field-label">{t.form_date}</span>
+    <span class="select">
+      <select name="wedding_date" data-locale={locale} data-months={MONTHS_AHEAD}>
+        <option value="">{t.form_date_placeholder}</option>
+        <option value="Aún no lo saben">{t.form_date_unknown}</option>
+        {months.map((m) => <option value={m.value}>{m.label}</option>)}
+      </select>
+    </span>
+  </label>
+
+  <fieldset class="field">
+    <legend class="field-label">{t.form_guests}</legend>
+    <div class="chips">
+      {guestRanges.map((g) => (
+        <label class="chip"><input type="radio" name="guests" value={g} /><span>{g}</span></label>
+      ))}
+    </div>
+  </fieldset>
+
+  <fieldset class="field full">
+    <legend class="field-label">{t.form_interest}</legend>
+    <p class="chip-group-title">{h.offer_cd_title}</p>
+    <div class="chips">
+      {levels.map((l) => <label class="chip"><input type="checkbox" name="interest" value={l.name} /><span>{l.name}</span></label>)}
+    </div>
+    <p class="chip-group-title">{h.offer_pp_title}</p>
+    <div class="chips">
+      {families.map((f) => <label class="chip"><input type="checkbox" name="interest" value={f.name} /><span>{f.name}</span></label>)}
+    </div>
+  </fieldset>
+
+  <label class="field full">
+    <span class="field-label">{t.form_message}</span>
+    <textarea name="message" rows="5" required></textarea>
+  </label>
+
+  <label class="consent full">
+    <input type="checkbox" name="privacy" value="accepted" required />
+    <span class="box" aria-hidden="true"></span>
+    <span>{t.form_privacy} · <a href={pageUrl('privacy', lang)} target="_blank" rel="noopener">{t.privacy_read}</a></span>
+  </label>
+
+  <div class="actions full">
+    <button class="btn btn-primary" type="submit">{t.form_send}</button>
+    <span class="alt">{t.form_or_email} <a href="mailto:hello@studiobelvi.com">hello@studiobelvi.com</a></span>
+  </div>
+  <p class="form-status" role="status" aria-live="polite"></p>
+</form>
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  if (form) {
+    // Pre-select what the visitor clicked "I'm interested" on.
+    const params = new URLSearchParams(location.search);
+    const wanted = params.get('interest');
+    if (wanted) form.querySelectorAll<HTMLInputElement>('input[name="interest"]').forEach((c) => { if (c.value === wanted) c.checked = true; });
+    // Month list from today's date in the visitor's browser (keeps the two fixed options at the top).
+    const dateSelect = form.querySelector<HTMLSelectElement>('select[name="wedding_date"]');
+    if (dateSelect) {
+      const fmtMonth = new Intl.DateTimeFormat(dateSelect.dataset.locale, { month: 'long', year: 'numeric' });
+      const today = new Date();
+      const selected = dateSelect.value;
+      [...dateSelect.options].slice(2).forEach((o) => o.remove());
+      for (let i = 0; i < Number(dateSelect.dataset.months || 36); i++) {
+        const d = new Date(today.getFullYear(), today.getMonth() + i, 1);
+        const label = fmtMonth.format(d);
+        const value = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+        dateSelect.add(new Option(label.charAt(0).toUpperCase() + label.slice(1), value, false, value === selected));
+      }
+    }
+    const pack = params.get('pack');
+    const msg = form.querySelector<HTMLTextAreaElement>('textarea[name="message"]');
+    if (pack && msg && !msg.value) msg.value = `${pack} (${wanted})\n\n`;
+
+    form.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      const status = form.querySelector('.form-status')!;
+      const data = new FormData(form);
+      const interests = data.getAll('interest').join(', ');
+      if (!form.dataset.key) {
+        // No Web3Forms key configured: fall back to the visitor's email client.
+        const body = [`${data.get('name')} <${data.get('email')}>`, `Fecha: ${data.get('wedding_date') || '-'}`, `Invitados: ${data.get('guests') || '-'}`, `Interés: ${interests || '-'}`, '', String(data.get('message') || '')].join('\n');
+        location.href = `mailto:hello@studiobelvi.com?subject=${encodeURIComponent('Studio Belvi · consulta')}&body=${encodeURIComponent(body)}`;
+        return;
+      }
+      data.set('interest', interests);
+      const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+      button.disabled = true;
+      try {
+        const res = await fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+        const json = await res.json();
+        status.textContent = json.success ? form.dataset.sent! : form.dataset.error!;
+        if (json.success) form.reset();
+      } catch { status.textContent = form.dataset.error!; }
+      button.disabled = false;
+    });
+  }
+</script>
