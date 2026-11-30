@@ -1,7 +1,6 @@
-# BORRADOR: pendiente de que Studio Belvi complete los datos del responsable y lo revise.
+# Pendiente: añadir nombre, NIF y dirección de quien factura (aviso legal, LSSI art. 10) cuando Studio Belvi los pase.
 es:
   title: Privacidad y aviso legal
-  draft_notice: "Borrador pendiente de revisión por Studio Belvi: faltan los datos fiscales del responsable."
   sections:
     - heading: Responsable
       body: "Studio Belvi. Contacto: hello@studiobelvi.com."
@@ -19,7 +18,6 @@ es:
       body: Esta web no usa cookies de seguimiento. Solo guarda en tu navegador el idioma que eliges, para mostrarte la web en ese idioma la próxima vez.
 en:
   title: Privacy and legal notice
-  draft_notice: "Draft pending review by Studio Belvi: the controller's tax details are missing."
   sections:
     - heading: Data controller
       body: "Studio Belvi. Contact: hello@studiobelvi.com."
@@ -37,7 +35,6 @@ en:
       body: This website does not use tracking cookies. It only stores the language you choose in your browser, to show you the site in that language next time.
 ca:
   title: Privacitat i avís legal
-  draft_notice: "Esborrany pendent de revisió per part de Studio Belvi: falten les dades fiscals del responsable."
   sections:
     - heading: Responsable
       body: "Studio Belvi. Contacte: hello@studiobelvi.com."
